@@ -6,7 +6,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w" -o /out/larder ./cmd/larder
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache tzdata \
     && adduser -D -u 10001 larder \
     && mkdir /data && chown larder:larder /data
